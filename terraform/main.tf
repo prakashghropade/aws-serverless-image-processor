@@ -139,7 +139,7 @@ resource "aws_iam_role_policy" "lambda_policy" {
           "s3:PutObject",
           "s3:PutObjectAcl"
         ]
-        Resource = "${aws_s3_bucket.processed_bucket.arn}/*"
+        Resource = "${aws_s3_bucket.process_bucket.arn}/*"
       }
     ]
     })
@@ -178,7 +178,7 @@ resource "aws_lambda_function" "image_processor" {
 
     environment {
       variables = {
-        PROCESSED_BUCKET = aws_s3_bucket.processed_bucket.id
+        PROCESSED_BUCKET = aws_s3_bucket.process_bucket.id
         LOG_LEVEL        = "INFO"
       }
     }
