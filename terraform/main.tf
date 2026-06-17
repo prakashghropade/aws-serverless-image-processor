@@ -169,7 +169,7 @@ resource "aws_lambda_function" "image_processor" {
     filename = data.archive_file.lamdba_zip.output_path
     function_name = local.lambda_fuction_name
     role = aws_iam_role.lambda_role.arn
-    handler = "lamdba_function.lambda_handler"
+    handler = "lambda_function.lambda_handler"
     runtime = "python3.12"
     timeout = var.lambda_timeout
     memory_size = var.lambda_memmory_size
