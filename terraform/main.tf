@@ -201,7 +201,7 @@ resource "aws_lambda_permission" "allow_s3" {
 }
 
 # S3 bucket notification to trigger lambda
-resource "aws_s3_bucket_notification" "upload_bucket" {
+resource "aws_s3_bucket_notification" "upload_bucket_notification" {
     bucket = aws_s3_bucket.upload_bucket.id
 
     lambda_function {
